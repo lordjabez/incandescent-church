@@ -1,5 +1,99 @@
-/* The Church of the Incandescent Filaments.
-   Colors and fonts come from tokens.css (the Style of the Faith); this file is layout only. */
+/* The Church of the Incandescent Filaments. */
+
+/* ---------- Fonts: self-hosted Latin variable subsets, SIL OFL (see fonts/) ---------- */
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/eb-garamond-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; font-display: swap; src: url(fonts/eb-garamond-latin-wght-italic.woff2) format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/libre-franklin-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(fonts/libre-franklin-latin-wght-italic.woff2) format("woff2"); }
+
+/* ---------- Tokens: the Style of the Faith, copied from the style-of-the-faith skill's tokens.css ---------- */
+
+:root {
+  /* Type */
+  --font-sans: "Libre Franklin", "Franklin Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-body: var(--font-sans);    /* nearly everything */
+  --font-accent: var(--font-serif); /* headings and sparing emphasis */
+
+  /* Neutrals, light to dark */
+  --pure-white: #ffffff;
+  --flake-salt-white: #ececec;
+  --millennial-grey: #cccccc;
+  --threshold-cobblestone: #808285;
+  --lamplighters-charcoal: #4a4a4a;
+  --mr-tux-black: #1f1f1f;
+  --pure-black: #000000;
+
+  /* Papers */
+  --antiquities-alabaster: #fffefa;
+  --museum-ivory: #fffdf3;
+  --parchment-crease: #f4efe6;
+  --warm-white-light: #fff5d1;
+
+  /* Brown */
+  --unread-pages: #f7efe8;
+  --second-cup-crema: #c49a6c;
+  --camel-cashmere-coat: #a67c52;
+  --library-oak: #644c31;
+
+  /* Red */
+  --unapologetic-blush: #faeded;
+  --plaster-cast-rose: #dca8a3;
+  --hearthstone: #be645a;
+  --speakeasy-crimson: #8e0a26;
+
+  /* Orange */
+  --ginger-ale: #fce4d6;
+  --the-giant-peach: #f4b084;
+  --soul-ginger: #e27d60;
+  --radiator-rust: #b85c38;
+
+  /* Gold */
+  --candlelight: #f2e0b6;
+  --cremant-gold: #ffe37d;
+  --filament-amber: #fec500;
+  --illuminated-brass: #bd8d23;
+
+  /* Green */
+  --overwatered-mint: #eaf4ec;
+  --south-facing-fern: #a8cdb1;
+  --rosemary-garnish: #67a776;
+  --well-watered-plant: #397249;
+
+  /* Teal */
+  --faded-verdigris: #cde5e1;
+  --absinthe-coupe: #4a7c7b;
+  --patinaed-filament: #3e6b6a;
+  --college-ivy-vine: #345c5a;
+
+  /* Blue */
+  --first-light: #e6eef5;
+  --museum-porcelain: #91b2d5;
+  --vestment-navy: #335384;
+  --longest-night: #003271;
+
+  /* Purple */
+  --cold-ash-lavender: #f6edf7;
+  --hour-before-dusk: #b49cb6;
+  --dusk-violet: #724b75;
+  --shadow-plum: #593d5c;
+
+  /* Roles: use these in layouts, the named swatches for accents and data */
+  --color-page: var(--parchment-crease);
+  --color-surface: var(--antiquities-alabaster);
+  --color-text: var(--mr-tux-black);
+  --color-text-muted: var(--lamplighters-charcoal);
+  --color-rule: var(--threshold-cobblestone);
+  --color-accent: var(--filament-amber);
+  --color-accent-text: var(--library-oak);
+  --color-emphasis: var(--speakeasy-crimson);
+  --color-dark-page: var(--longest-night);
+  --color-dark-text: var(--warm-white-light);
+  --color-dark-accent: var(--filament-amber);
+}
+
+/* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -105,7 +199,7 @@ img { max-width: 100%; height: auto; display: block; }
 .chain-label { margin-top: .3rem; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 
 .hero-text { padding-top: 3.5rem; }
-.eyebrow { margin: 0 0 .5rem; font-size: .8125rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-dark-accent); }
+.eyebrow { display: block; margin: 0 0 .5rem; font-family: var(--font-body); font-weight: 400; line-height: 1.65; font-size: .8125rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-dark-accent); }
 h1 { font-size: clamp(2.75rem, 7.5vw, 4.75rem); letter-spacing: -.01em; }
 .subtitle { margin: 1.5rem 0 1.75rem; max-width: 34rem; font-family: var(--font-accent); font-style: italic; font-size: 1.3125rem; line-height: 1.45; }
 .tenets { list-style: none; margin: 0 0 2rem; padding: 0 0 0 1.1rem; border-left: 3px solid var(--color-dark-accent); font-weight: 500; }
@@ -227,7 +321,8 @@ h1 { font-size: clamp(2.75rem, 7.5vw, 4.75rem); letter-spacing: -.01em; }
 .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 1.5rem 1rem; margin-bottom: 2.5rem; }
 .family h3 { margin-bottom: .5rem; font-family: var(--font-body); font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-text-muted); }
 .family ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--millennial-grey); }
-.family li { display: flex; flex-direction: column; padding: .55rem .7rem; font-size: .8125rem; line-height: 1.3; }
+.family li { display: flex; flex-direction: column; padding: .55rem .7rem; font-size: .8125rem; line-height: 1.3; color: var(--mr-tux-black); }
+.family .on-dark { color: var(--warm-white-light); }
 .swatch-name { font-weight: 500; }
 .swatch-hex { font-size: .6875rem; letter-spacing: .06em; opacity: .8; }
 

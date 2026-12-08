@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Source for docs/og.png, the 1200x630 link-preview image. See README for how to render it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../docs/style.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .hero { box-sizing: border-box; height: 630px; padding: 0 90px; display: grid; grid-template-columns: 300px 1fr; gap: 80px; align-items: center; }
+  .hero-text { padding: 0; }
+  .eyebrow { font-size: 1.25rem; margin-bottom: .75rem; }
+  h1 { font-size: 5rem; line-height: 1.05; }
+  .tenets { margin: 2.5rem 0 0; font-size: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="lamp">
+      <svg class="bulb" viewBox="0 0 200 270" role="img" aria-label="An Edison bulb with five lit filaments">
+        <defs>
+          <radialGradient id="glass" cx="50%" cy="62%" r="55%">
+            <stop offset="0" stop-color="#FEC500" stop-opacity=".34"/>
+            <stop offset=".6" stop-color="#FEC500" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#FEC500" stop-opacity=".03"/>
+          </radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <line class="cord" x1="100" y1="0" x2="100" y2="40"/>
+        <rect class="socket" x="82" y="38" width="36" height="36" rx="4"/>
+        <path class="thread" d="M82 48h36M82 56h36M82 64h36"/>
+        <path class="glass" d="M84 74C84 100 40 130 40 185c0 40 28 70 60 70s60-30 60-70c0-55-44-85-44-111Z"/>
+        <path class="stem" d="M93 74 76 150M107 74l17 76"/>
+        <g class="filaments" filter="url(#glow)">
+          <path d="M76 150q4.800 66 9.600 0"/>
+          <path d="M85.600 150q4.800 66 9.600 0"/>
+          <path d="M95.200 150q4.800 66 9.600 0"/>
+          <path d="M104.800 150q4.800 66 9.600 0"/>
+          <path d="M114.400 150q4.800 66 9.600 0"/>
+        </g>
+      </svg>
+  </div>
+  <div class="hero-text">
+    <h1><span class="eyebrow">The Church of the</span> Incandescent Filaments</h1>
+    <ul class="tenets">
+      <li>Cats are required.</li>
+      <li>Champagne is encouraged.</li>
+      <li>Edison bulbs are non-negotiable.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
